@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered X-Ray Analysis System for medical diagnosis using deep learning">
+    <title>X-Ray Vision AI - Medical Image Analysis</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="icon">🏥</span>
+                    X-Ray Vision AI
+                </h1>
+                <p class="subtitle">Advanced Medical Image Analysis powered by Deep Learning</p>
+            </div>
+            <div class="status-indicator" id="statusIndicator">
+                <span class="status-dot"></span>
+                <span class="status-text">Checking system...</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="dashboard-grid">
+                <!-- Left Panel: Image Handling -->
+                <div class="panel left-panel">
+                    <section class="upload-section">
+                        <div class="upload-card">
+                            <div class="panel-header">
+                                <h2>X-Ray Image</h2>
+                                <p>Upload chest X-ray for diagnosis</p>
+                            </div>
+
+                            <!-- Upload State -->
+                            <div class="upload-area" id="uploadArea">
+                                <input type="file" id="fileInput" accept="image/png,image/jpeg,image/jpg" hidden>
+                                <div class="upload-content">
+                                    <div class="upload-icon">📤</div>
+                                    <h3>Drop image here</h3>
+                                    <p>or click to browse</p>
+                                    <button class="btn btn-primary" id="browseBtn">
+                                        Select Image
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Preview State -->
+                            <div class="preview-section" id="previewSection" style="display: none;">
+                                <div class="preview-container">
+                                    <img id="imagePreview" alt="X-ray preview">
+                                </div>
+                                <div class="action-buttons">
+                                    <button class="btn btn-secondary" id="clearBtn">
+                                        Change Image
+                                    </button>
+                                    <button class="btn btn-primary" id="analyzeBtn">
+                                        <span class="btn-icon">⚡</span>
+                                        Retry Analysis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Panel: Analysis Results -->
+                <div class="panel right-panel">
+                    <!-- Placeholder State -->
+                    <div id="resultsPlaceholder" class="placeholder-state">
+                        <div class="placeholder-icon">🩺</div>
+                        <h3>Ready to Analyze</h3>
+                        <p>Upload an X-ray image to see detailed AI diagnosis and confidence metrics.</p>
+
+                        <!-- Mini Model Info -->
+                        <div class="model-status-badge">
+                            <span class="status-dot active"></span>
+                            AI Model Active
+                        </div>
+                    </div>
+
+                    <!-- Results State -->
+                    <section class="results-section" id="resultsSection" style="display: none;">
+                        <div class="results-card">
+                            <div class="results-top-header">
+                                <div class="diagnosis-summary">
+                                    <span class="label">Diagnosis</span>
+                                    <h2 id="diagnosisValue">--</h2>
+                                </div>
+                                <div class="header-metrics">
+                                    <div class="confidence-badge" id="confidenceBadge"></div>
+                                    <div class="main-confidence">
+                                        <span id="confidencePercent">0%</span>
+                                        <div class="mini-progress">
+                                            <div class="progress-bar-fill" id="confidenceFill"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recommendation Compact -->
+                            <div class="recommendation-strip" id="recommendationContainer">
+                                <span class="icon">💡</span>
+                                <span class="value" id="recommendationText"></span>
+                            </div>
+
+                            <div class="analysis-grid">
+                                <!-- Detailed Probabilities -->
+                                <div class="grid-panel probabilities-panel">
+                                    <h3>Probabilities</h3>
+                                    <div id="probabilitiesList" class="probs-grid"></div>
+                                </div>
+
+                                <!-- Model Metrics -->
+                                <div class="grid-panel metrics-panel">
+                                    <h3>Performance</h3>
+                                    <div class="metrics-grid" id="metricsGrid">
+                                        <!-- Populated by JS -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="medical-disclaimer-compact">
+                                ⚠️ Educational use only. Not for clinical diagnosis.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Hidden Info Section (can be toggled if needed, or kept small) -->
+                    <div class="info-footer">
+                        <div id="modelInfo" class="tiny-info"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Analyzing X-ray image...</p>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

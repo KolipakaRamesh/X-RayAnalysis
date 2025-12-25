@@ -1,0 +1,606 @@
+/* Modern CSS for X-Ray Vision AI - Dashboard Redesign */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Colors */
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --primary-light: #60a5fa;
+    --secondary: #8b5cf6;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+
+    /* Neutrals */
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-500: #6b7280;
+    --gray-700: #374151;
+    --gray-900: #111827;
+
+    /* Gradients */
+    --gradient-bg: linear-gradient(135deg, #1e1e24 0%, #2a2a35 100%);
+    --gradient-card: rgba(255, 255, 255, 0.95);
+    --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+
+    /* Dimensions */
+    --header-height: 70px;
+    --max-width: 1400px;
+
+    /* Effects */
+    --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-strong: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+}
+
+/* Base Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--gradient-bg);
+    color: var(--gray-900);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Layout Container */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.header {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(to right, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.icon {
+    font-size: 1.75rem;
+}
+
+.subtitle {
+    display: none;
+}
+
+/* Hidden on dashboard layout */
+
+.status-indicator {
+    padding: 0.4rem 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(4px);
+    border-radius: 2rem;
+    color: white;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--success);
+}
+
+.status-indicator.offline .status-dot {
+    background: var(--danger);
+    box-shadow: 0 0 8px var(--danger);
+}
+
+/* Main Dashboard Grid */
+.main-content {
+    flex: 1;
+    padding-bottom: 1.5rem;
+    overflow: hidden;
+    /* Prevent body scroll */
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    height: 100%;
+}
+
+/* Panel Handling */
+.panel {
+    background: var(--gradient-card);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-strong);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    /* Force full height */
+    overflow: hidden;
+    /* Prevent outer scroll */
+}
+
+.panel.left-panel {
+    /* The left panel should never scroll. Image shrinks to fit. */
+    overflow-y: hidden;
+}
+
+.panel.right-panel {
+    /* The right panel can scroll if the report is long */
+    overflow-y: auto;
+    /* Hide scrollbar but keep functionality */
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.panel.right-panel::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari and Opera */
+}
+
+
+.panel-header {
+    flex-shrink: 0;
+    /* Keep header visible */
+    margin-bottom: 1rem;
+}
+
+.panel-header h2 {
+    font-size: 1.25rem;
+    color: var(--gray-900);
+}
+
+.panel-header p {
+    font-size: 0.875rem;
+    color: var(--gray-500);
+}
+
+/* Left Panel: Upload & Preview */
+.upload-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    /* Critical for nested flex scrolling */
+}
+
+.upload-section {
+    height: 100%;
+    min-height: 0;
+}
+
+.upload-area {
+    flex: 1;
+    border: 2px dashed var(--gray-200);
+    border-radius: var(--radius-lg);
+    background: var(--gray-50);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    cursor: pointer;
+    min-height: 0;
+    /* Allow shrinking */
+}
+
+.upload-area:hover {
+    border-color: var(--primary);
+    background: #eff6ff;
+}
+
+.upload-content {
+    text-align: center;
+}
+
+.upload-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* Preview Section fixed to viewport */
+.preview-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    /* Critical! */
+    gap: 1rem;
+}
+
+.preview-container {
+    flex: 1;
+    background: black;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+    min-height: 0;
+    /* Critical! Allows image to shrink */
+    position: relative;
+    width: 100%;
+}
+
+.preview-container img {
+    max-width: 100%;
+    max-height: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Keeps aspect ratio */
+}
+
+.action-buttons {
+    flex-shrink: 0;
+    /* Buttons always visible at bottom */
+    display: flex;
+    gap: 1rem;
+    padding-top: 0.5rem;
+}
+
+.btn {
+    flex: 1;
+    padding: 1rem;
+    border-radius: var(--radius-lg);
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.btn-secondary {
+    background: var(--gray-100);
+    color: var(--gray-700);
+}
+
+/* Right Panel: Results */
+.right-panel {
+    position: relative;
+}
+
+.placeholder-state {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--gray-500);
+    opacity: 0.7;
+}
+
+.placeholder-icon {
+    font-size: 4rem;
+    opacity: 0.3;
+    margin-bottom: 1rem;
+}
+
+.model-status-badge {
+    margin-top: 2rem;
+    font-size: 0.75rem;
+    background: rgba(0, 0, 0, 0.05);
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-dot.active {
+    background: var(--success);
+}
+
+/* --- Compact Results Dashboard --- */
+.results-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.results-top-header {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #dbeafe;
+    flex-shrink: 0;
+}
+
+.diagnosis-summary .label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 0.1rem;
+}
+
+.diagnosis-summary h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--gray-900);
+}
+
+.header-metrics {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4rem;
+}
+
+.main-confidence {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    font-size: 1.1rem;
+}
+
+.mini-progress {
+    width: 60px;
+    height: 6px;
+    background: var(--gray-200);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+/* Recommendation Strip */
+.recommendation-strip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: var(--radius-lg);
+    padding: 0.6rem 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: #92400e;
+    flex-shrink: 0;
+}
+
+/* Analysis Grid Layout */
+.analysis-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 0.75rem;
+    min-height: 0;
+    /* Important for nested scrolling containers */
+}
+
+.grid-panel {
+    background: #fff;
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-lg);
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.grid-panel h3 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.5px;
+}
+
+/* Probabilities Panel */
+.probabilities-panel .probs-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.probabilities-panel .probs-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.probability-item {
+    background: var(--gray-50);
+    padding: 0.4rem 0.6rem;
+    border-radius: 0.4rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+.probability-item:first-child {
+    background: #f0fdf4;
+    border-left-color: var(--success);
+}
+
+/* Metrics Panel */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.4rem;
+}
+
+.metric-card {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-100);
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    text-align: left;
+}
+
+.metric-card .metric-label {
+    font-size: 0.55rem;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    margin-bottom: 0.1rem;
+}
+
+.metric-card .metric-value {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--gray-900);
+}
+
+.metric-card.highlight {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+.medical-disclaimer-compact {
+    font-size: 0.65rem;
+    color: var(--gray-400);
+    text-align: center;
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--gray-50);
+    flex-shrink: 0;
+}
+
+
+/* Loading Overlay */
+.loading-overlay {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    color: white;
+    z-index: 100;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Footer Info */
+.tiny-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.75rem;
+    color: var(--gray-500);
+    justify-content: center;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--gray-100);
+}
+
+.tiny-info .info-item {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.tiny-info .info-label::after {
+    content: ":";
+}
+
+.tiny-info .info-value {
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .container {
+        height: auto;
+        min-height: 100vh;
+        padding: 1rem;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .header {
+        margin-bottom: 1rem;
+    }
+
+    .panel {
+        min-height: 500px;
+    }
+}
